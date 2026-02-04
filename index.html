@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Black Box 💝</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .box {
+      text-align: center;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .open-btn {
+      background: red;
+      color: white;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: gray;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="box">
+  <button class="open-btn" onclick="openBox()">Open the box 🎁</button>
+</div>
+
+<script>
+  function openBox() {
+    document.getElementById("box").innerHTML = `
+      <h1>Will you be my Valentine? 💖</h1>
+      <button class="yes" onclick="yes()">Yes ❤️</button>
+      <button class="no" id="noBtn">No 😅</button>
+    `;
+
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      noBtn.style.top = Math.random() * window.innerHeight + "px";
+      noBtn.style.left = Math.random() * window.innerWidth + "px";
+    });
+  }
+
+function yes() {
+    document.body.innerHTML = `
+      <div style="color:pink; text-align:center; padding: 20px; font-size: 20px; line-height: 1.5;">
+        <h1>Yay! 💕 Happy Valentine’s Day 🌹</h1>
+        <p>
+          From the very first moment I met you, I knew there was something incredibly special about you.  
+          Every time I see your smile, hear your laugh, or just think about you, my heart feels lighter and happier.  
+          Life feels brighter because you are in it, and every little moment we share becomes a memory I cherish forever.
+        </p>
+        <p>
+          I want you to know how much you mean to me. You’ve been my strength when I felt weak, my joy when I felt down,  
+          and my inspiration to become a better person every day. Being with you has shown me the true meaning of love,  
+          patience, and understanding, and I can’t imagine my life without you by my side.
+        </p>
+        <p>
+          I love everything about you—your kindness, your laughter, the way you care about the people around you,  
+          and the warmth you bring into every room. My heart belongs to you completely, and I promise to always  
+          support you, respect you, and love you with all that I am.
+        </p>
+        <p>
+          You are my dream, my joy, my heart, and my forever.  
+          I want to spend every day making you happy and showing you how deeply I love you.  
+          Will you be my Valentine? 💌
+        </p>
+      </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
